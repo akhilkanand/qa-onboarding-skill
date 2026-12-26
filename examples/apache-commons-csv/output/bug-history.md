@@ -1,5 +1,7 @@
 # Bug history
 
+> Example output. The code, commits and tags are real. The tickets and team documents are made up.
+
 15 resolved bugs from March to December 2026. The script matched 13 of them to commits on `origin/master` (86%). CSV-9001 and CSV-9002 name an import page and an export page, which are not in this repository.
 
 ## Files with the most bugs

@@ -1,0 +1,11 @@
+Issue key,Summary,Priority,Component,Resolved,Note
+DEMO-412,Order is created twice when Pay is pressed twice,Highest,Checkout,2026-12-10,made up
+DEMO-405,Same customer can use a voucher twice,High,Voucher,2026-12-03,made up
+DEMO-398,Free delivery is calculated before the voucher,High,Voucher,2026-11-20,made up
+DEMO-391,Cart is empty after a refused payment,High,Checkout,2026-11-12,made up
+DEMO-377,Voucher code in lower case is not accepted,Medium,Voucher,2026-10-22,made up
+DEMO-360,Filter is lost when going back from a product,Medium,Search,2026-10-02,made up
+DEMO-351,Guest order email has no order number,High,Checkout,2026-09-18,made up
+DEMO-340,Wrong size chart for shoes,Low,Product page,2026-08-28,made up
+DEMO-333,Return label link does not open on phones,Medium,Returns,2026-08-14,made up
+DEMO-321,Expired voucher shows an empty page,High,Voucher,2026-07-29,made up

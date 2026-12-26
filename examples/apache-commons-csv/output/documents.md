@@ -1,5 +1,7 @@
 # Documents
 
+> Example output. The code, commits and tags are real. The tickets and team documents are made up.
+
 - **testing-policy.md** (version 3, March 2026): when a fix needs a test, what "Resolved" and "Closed" mean, and which bugs QA checks on Windows and Linux.
 - **import-export-requirements.md** (version 1.2, January 2026): five numbered requirements. Older than the policy.
 

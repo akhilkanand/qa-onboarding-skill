@@ -1,5 +1,7 @@
 # QA onboarding
 
+> Example output. The code, commits and tags are real. The tickets and team documents are made up.
+
 - Company allows AI on this material: yes, according to the user on 2026-12-26. Public code and made-up documents
 - Product and area: Apache Commons CSV, the whole library
 - Role and experience: automation, new to the product

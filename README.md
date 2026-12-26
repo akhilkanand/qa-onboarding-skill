@@ -6,6 +6,8 @@ A skill for AI coding agents that helps a new QA engineer get started on a team.
 
 **See a result:** [a starter pack for Apache Commons CSV](examples/apache-commons-csv/output/starter-pack.md), made from its real code and commits with made-up tickets.
 
+**For a manual tester:** [a starter pack for an online shop](examples/made-up-web-shop/output/starter-pack.md), without code access. Everything in it is made up.
+
 ## How it works
 
 | Step | It asks for | You get |
@@ -63,7 +65,7 @@ To give it Jira and Confluence access, follow [Atlassian's setup guide](https://
 
 - Bug history depends on ticket numbers such as `PROJ-123` in commit messages or merged branch names. The skill reports how many it could match.
 - "No test found" means no matching test file was found. It is not measured coverage.
-- The example used exported tickets. A live Jira and Confluence connection, and a full run in Cursor or Codex, have not been tested yet.
+- Not tested yet: a full session in any tool, and a live Jira or Confluence connection. Both examples use made-up tickets from exports.
 
 ## Tests
 

@@ -1,0 +1,6 @@
+Issue key,Summary,Priority,Component,Resolved,Status,Note
+DEMO-431,Total in the cart differs from the payment page,Highest,Checkout,,In Progress,made up
+DEMO-428,Voucher cannot be removed from the cart,High,Voucher,,Ready for QA,made up
+DEMO-425,Order paid by invoice stays pending,High,Checkout,,Open,made up
+DEMO-419,Order email is in the wrong language,Medium,Checkout,,Ready for QA,made up
+DEMO-402,Search does not find words with umlauts,Medium,Search,,Open,made up

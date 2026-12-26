@@ -24,14 +24,14 @@ No document states the harm, and the user was not asked in this example. Every h
 - Manual test cases, a bug report template, and who triages: not found.
 
 **From ticket to users**
-- **Stages:** pull request, merge, release candidate, release (Git tags). QA checks the candidate (testing-policy.md).
-- **How often:** the documents say monthly or every two weeks. The Git tags show five releases from May 2024 to July 2025, and none since.
+- **Stages:** commit or pull request to `master`, release candidate, release (commits and Git tags). QA checks the candidate (testing-policy.md).
+- **How often:** the documents say a candidate comes monthly or every two weeks. The Git tags show five releases from May 2024 to July 2025, and none since.
 - **What must pass:** CI runs `mvn` on every pull request. Whether a failure blocks the merge: not found.
 - **What QA checks:** bugs of priority Major or higher, on Windows and Linux (testing-policy.md).
 - **Who approves, and how a bad release or urgent fix is handled:** not found.
 
 ## Where and how to test
-- It is a library, so there is no test environment or test account. Test on Windows and Linux, as the policy asks.
+- It is a library, so there is no test environment, deployed version or test account, and tests cannot reach customers or payments. Test on Windows and Linux, as the policy asks.
 - Where to get a release candidate, and where problems found by users show up: not found.
 - Run everything: `mvn`
 - Run one test class: `mvn test -Dtest=CSVParserTest` (usual Maven command, not yet tried here)

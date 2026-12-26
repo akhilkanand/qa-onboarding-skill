@@ -14,15 +14,15 @@ Check whether you have tools for Jira and Confluence.
 
 - Which Jira project is yours? Offer the names you can find.
 - Where are bugs kept: the same project or another one? Which issue type?
-- Where are test cases kept: Jira, a plugin such as Xray or Zephyr, another tool, or nowhere?
+- Where are test cases kept: Jira, Xray, Zephyr, another tool, or nowhere?
 - Which Confluence spaces does the team use?
 
 ## Read
 
-1. **Workflow:** the statuses a bug goes through, and which ones mean fixed. Check real tickets. From three to five good bugs, note what a report contains here, how severity and priority are used, and which role triages, retests and closes.
+1. **Workflow:** the statuses a bug goes through, and which ones mean fixed. From three to five good bugs, note what a report contains here, how severity and priority are used, and which role triages, retests and closes.
 2. **Current work:** open bugs by priority, fixed bugs waiting for a retest, and what is in the current sprint or release.
-3. **Resolved bugs:** take the last 12 months unless the user wants another period. Leave out duplicates and "won't fix". Request only these fields, and save them as `qa-memory/resolved-bugs.csv` with the headers `Issue key,Summary,Priority,Component,Resolved`. For more than about 100 bugs, give the user the JQL and ask for the export above instead of copying rows. Compare the number of rows with the total the user sees in Jira, or write "may be incomplete".
+3. **Resolved bugs:** take the last 12 months, or the period the user wants. Leave out duplicates and "won't fix". Request only these fields, and save them as `qa-memory/resolved-bugs.csv` with the headers `Issue key,Summary,Priority,Component,Resolved`. For more than about 100 bugs, give the user the JQL and ask for the export above instead of copying rows. Compare the number of rows with the total the user sees in Jira, or write "may be incomplete".
 4. **Test cases:** how many there are, how they are organised, and one typical example.
-5. **Confluence:** pages on testing, releases, environments, architecture and monitoring. Skip support tickets and incident reports: they often name people. List the titles, agree on about 20 at most, and summarise those with links.
+5. **Confluence:** pages on testing, releases, environments, architecture and monitoring. Skip support tickets and incident reports. List the titles, agree on about 20 at most, and note the facts listed in `2-documents.md`, with links.
 
 Save `jira-confluence.md` with those five sections, and add the projects and spaces to `config.md`.

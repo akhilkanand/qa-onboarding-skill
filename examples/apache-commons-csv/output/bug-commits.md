@@ -1,3 +1,5 @@
+> Example output. This label was added by hand. Everything below it is unchanged script output: the commits and ticket numbers are real, except CSV-9001 and CSV-9002, and the summaries are made up.
+
 Read origin/master, last commit 9b5eaf2a from 2026-12-25.
 Matched 13 of 15 bugs to commits (86%).
 

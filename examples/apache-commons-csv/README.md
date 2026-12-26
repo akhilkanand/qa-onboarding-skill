@@ -6,4 +6,4 @@ A trial run of all six steps on [Apache Commons CSV](https://github.com/apache/c
 
 **Made up:** everything in `input/`. The two documents are invented and are not Apache policy. The ticket numbers from CSV-321 to CSV-334 appear in real commits, but their summaries, priorities, components and dates were written for this example. CSV-9001 and CSV-9002 do not exist and show what happens when a ticket has no matching commit.
 
-The run used exported files instead of a live Jira and Confluence connection. This example is not affiliated with the Apache Software Foundation.
+The run used exported files instead of a live Jira and Confluence connection. The output was edited by hand later, when the instructions changed, so it is not a recorded session. This example is not affiliated with the Apache Software Foundation.

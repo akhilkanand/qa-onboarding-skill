@@ -7,12 +7,12 @@
 3. Create `qa-memory/` with a `.gitignore` containing `*`.
 4. Ask, one at a time:
    - What is the product, and which part will you test?
-   - What is your role: manual, automation or both? How much do you know about this kind of product?
+   - What is your role: manual, automation or both? Is this kind of product new to you?
    - Where is the development repository: a local folder, a URL, or no access yet? There may be several. Without access, step 4 waits and step 5 uses the tickets alone.
    - Where are the automated tests: in the same repository, in another one, or nowhere yet?
-   - Which test environments can you already open, and with which role? If none, who gives access? Save addresses, never passwords.
+   - Which test environments can you already open? Give addresses and account types, never passwords. If none, who gives access?
 5. For each repository:
-   - Local folder: check that it is a git repository, run `git fetch`, and say how far the checkout is behind. Do not pull.
+   - Local folder: run `git fetch`, and say how far the checkout is behind. Do not pull.
    - URL: ask where to clone it, then clone with full history.
    - If a local copy is shallow (`git rev-parse --is-shallow-repository`), say that bug history will be incomplete and offer `git fetch --unshallow`.
    - Ask which branch fixes or tests go into, and suggest the default one (`git symbolic-ref refs/remotes/origin/HEAD`). Save it as `<ref>`, such as `origin/main`.
@@ -27,7 +27,7 @@ Save `config.md`:
 - Role and experience:
 - Development repositories, one line each: <path>, `<ref>`, commit
 - Test repository: "same", "none", or <path>, `<ref>`
-- Test environments: address, role, or who gives access
+- Test environments: address, account type, or who gives access
 - Documents folder:
 - Jira: site, projects, where bugs are, where test cases are
 - Confluence: spaces

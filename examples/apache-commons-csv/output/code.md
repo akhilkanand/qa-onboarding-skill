@@ -1,5 +1,7 @@
 # Code
 
+> Example output. The code, commits and tags are real. The tickets and team documents are made up.
+
 Paths are under `src/main/java/org/apache/commons/csv/`. Tests are under `src/test/java/org/apache/commons/csv/`.
 
 | Feature | What users do with it | Code | Tests |
@@ -18,7 +20,7 @@ Needs a Java JDK and Maven (`README.md`). It is a library, so there is no app to
 - All tests and checks: `mvn` (`README.md`)
 - One test class: `mvn test -Dtest=CSVParserTest`. This is the usual Maven command, not one from the project's documentation.
 
-Neither command was run during this onboarding.
+`mvn` uses the default goal in `pom.xml`. Neither command was run during this onboarding.
 
 ## How testing works here
 - JUnit 5, with 45 files named `*Test.java`. Many are named after the ticket they cover, such as `issues/JiraCsv288Test.java`.
