@@ -73,8 +73,11 @@ class BugHistoryTest(unittest.TestCase):
 
     def test_does_not_credit_every_ticket_with_a_whole_release(self):
         self.git("checkout", "-q", "-b", "develop")
-        self.commit("AB-1 fix", "login.py")
-        self.commit("AB-2 fix", "cart.py")
+        self.commit("AB-1, AB-4: fix", "login.py")
+        self.git("checkout", "-q", "-b", "AB-2")
+        self.commit("no key here", "cart.py")
+        self.git("checkout", "-q", "develop")
+        self.git("merge", "-q", "--no-ff", "AB-2", "-m", "Merge branch 'AB-2'")
         self.commit("no key here", "pay.py")
         self.git("checkout", "-q", "main")
         self.git("merge", "-q", "--no-ff", "develop", "-m", "Release 1.2: AB-1, AB-2, AB-3")
