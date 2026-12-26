@@ -11,7 +11,8 @@ jobs:
   test:
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        # Not ubuntu-latest: it no longer offers Python 3.9, which macOS still ships.
+        os: [ubuntu-24.04, windows-latest]
         python: ['3.9', '3.14']
     runs-on: ${{ matrix.os }}
     steps:
