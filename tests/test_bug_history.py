@@ -68,8 +68,21 @@ class BugHistoryTest(unittest.TestCase):
         self.commit("no key here", "login.py")
         self.git("checkout", "-q", "main")
         self.git("merge", "-q", "--no-ff", "fix-login", "-m",
-                 "Merge branch 'fix-login' into 'main'\n\nAB-1 Fix login\n\nCloses AB-2")
-        self.assertEqual(self.fixes("AB-1", "AB-2"), {"AB-1": {"login.py"}, "AB-2": {"login.py"}})
+                 "Merge branch 'AB-3-login' into 'main'\n\nAB-1 Fix login\n\nCloses AB-2")
+        self.assertEqual(self.fixes("AB-1", "AB-2", "AB-3"), dict.fromkeys(["AB-1", "AB-2", "AB-3"], {"login.py"}))
+
+    def test_does_not_credit_every_ticket_with_a_whole_release(self):
+        self.git("checkout", "-q", "-b", "develop")
+        self.commit("AB-1 fix", "login.py")
+        self.commit("AB-2 fix", "cart.py")
+        self.commit("no key here", "pay.py")
+        self.git("checkout", "-q", "main")
+        self.git("merge", "-q", "--no-ff", "develop", "-m", "Release 1.2: AB-1, AB-2, AB-3")
+        release = {"login.py", "cart.py", "pay.py"}
+        self.assertEqual(self.fixes("AB-1", "AB-2", "AB-3"), {"AB-1": {"login.py"}, "AB-2": {"cart.py"}, "AB-3": release})
+        self.assertEqual(self.fixes("AB-1"), {"AB-1": {"login.py"}})  # also when the list has only one of them
+        self.commit("AB-1, AB-2: one fix for both", "both.py")
+        self.assertEqual(self.fixes("AB-1", "AB-2"), {"AB-1": {"login.py", "both.py"}, "AB-2": {"cart.py", "both.py"}})
 
     def test_keeps_text_after_into_in_ordinary_commits(self):
         self.commit("Move login into AB-1 module", "login.py")
@@ -91,7 +104,7 @@ class BugHistoryTest(unittest.TestCase):
         bugs = read_bugs(bugs_file)
         text = report(bugs, match(bugs, read_commits(str(self.repo))), 15)
         self.assertIn("Matched 2 of 3 bugs to commits (66%)", text)
-        self.assertIn("| 2 | src/cart.py | AB-1, AB-2 |", text)
+        self.assertIn("| 2 | src/cart.py | AB-2, AB-1 |", text)
         self.assertNotIn("| tests/test_cart.py |", text)
         self.assertRegex(text, r"AB-1 \| Total \\\| wrong .* yes \|")
         self.assertRegex(text, r"AB-2 .* no \|")
@@ -145,6 +158,8 @@ class BugHistoryTest(unittest.TestCase):
         result = self.run_script("--bugs", bugs, "--ref", "missing")
         self.assertIn("bad revision", result.stderr)
         self.assertNotIn("Traceback", result.stderr)
+        self.assertNotEqual(self.run_script("--bugs", bugs, "--ref=--output=oops").returncode, 0)
+        self.assertFalse((self.repo / "oops").exists())
 
     def test_recognises_test_files(self):
         for name in ["src/test/java/A.java", "a.spec.ts", "e2e/login.ts", "pkg/a_test.go", "FooTest.java", "FooTests.cs"]:
@@ -153,9 +168,9 @@ class BugHistoryTest(unittest.TestCase):
             self.assertNotRegex(name, TEST)
 
     def test_recognises_noise(self):
-        for name in ["CHANGELOG.md", "src/changes/changes.xml", "RELEASE-NOTES.txt", "yarn.lock", "package-lock.json"]:
+        for name in ["CHANGELOG.md", "src/changes/changes.xml", "RELEASE-NOTES.txt", "NEWS.md", "HISTORY", "yarn.lock", "package-lock.json"]:
             self.assertRegex(name, NOISE)
-        for name in ["src/exchange.py", "src/changePassword.ts", "src/lock.py", "src/OrderHistory.tsx"]:
+        for name in ["src/exchange.py", "src/changePassword.ts", "src/lock.py", "src/OrderHistory.tsx", "src/History.tsx", "history.component.html"]:
             self.assertNotRegex(name, NOISE)
 
 

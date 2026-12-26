@@ -3,7 +3,7 @@
 - Company allows AI on this material: yes, according to the user on 2026-12-26. Public code and made-up documents
 - Product and area: Apache Commons CSV, the whole library
 - Role and experience: automation, new to the product
-- Development repositories: `commons-csv`, fixes go into `master`, commit `9b5eaf2a`, 0 commits behind
+- Development repositories: `commons-csv`, `origin/master`, commit `9b5eaf2a`
 - Test repository: same
 - Documents folder: `input/`
 - Jira: project CSV, from an export. Test cases: not found

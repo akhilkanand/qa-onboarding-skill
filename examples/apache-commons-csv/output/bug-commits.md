@@ -5,9 +5,9 @@ Matched 13 of 15 bugs to commits (86%).
 
 | Bugs | File | Tickets |
 |---|---|---|
-| 4 | src/main/java/org/apache/commons/csv/CSVFormat.java | CSV-321, CSV-322, CSV-326, CSV-328 |
-| 3 | src/main/java/org/apache/commons/csv/CSVParser.java | CSV-325, CSV-327, CSV-330 |
-| 3 | src/main/java/org/apache/commons/csv/ExtendedBufferedReader.java | CSV-323, CSV-329, CSV-332 |
+| 4 | src/main/java/org/apache/commons/csv/CSVFormat.java | CSV-328, CSV-326, CSV-322, CSV-321 |
+| 3 | src/main/java/org/apache/commons/csv/CSVParser.java | CSV-330, CSV-327, CSV-325 |
+| 3 | src/main/java/org/apache/commons/csv/ExtendedBufferedReader.java | CSV-332, CSV-329, CSV-323 |
 | 1 | src/main/java/org/apache/commons/csv/CSVPrinter.java | CSV-333 |
 | 1 | src/main/java/org/apache/commons/csv/CSVRecord.java | CSV-330 |
 | 1 | src/main/java/org/apache/commons/csv/Lexer.java | CSV-324 |

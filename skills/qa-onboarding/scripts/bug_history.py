@@ -10,7 +10,8 @@ from collections import defaultdict
 from pathlib import Path
 
 # Nearly every fix edits these, so they say nothing about where bugs are.
-NOISE = re.compile(r"(^|/)(change(s|log)|history|release[-_]?notes)\b[^/]*$|[.-]lock(\.\w+)?$", re.I)
+NOISE = re.compile(r"(^|/)(change(s|log)|history|news|release[-_]?notes)\b([^/]*\.(md|txt|rst|adoc|xml|vm)|[^/.]*)$"
+                   r"|[.-]lock(\.\w+)?$", re.I)
 TEST = re.compile(r"(^|/)(tests?|specs?|__tests__|e2e|cypress)/|[._-](test|spec|cy)\.|(^|/)test_|Tests?\.\w+$|_test\.\w+$")
 
 KEY_COLUMNS = {"issue key", "work item key", "key"}
@@ -36,10 +37,10 @@ def read_bugs(path):
 
 
 def read_commits(repo, ref="HEAD"):
-    """Yield (hash, date, message, files) for each commit, newest first. Files have their newest name."""
+    """Yield (hash, date, message, files, is merge) for each commit, newest first. Files have their newest name."""
     log = subprocess.run(
         ["git", "-C", repo, "-c", "core.quotepath=off", "log", "--name-status", "-M",
-         "--diff-merges=first-parent", "--format=%x1e%h%x1f%cs%x1f%P%x1f%B%x1f", ref, "--"],
+         "--diff-merges=first-parent", "--format=%x1e%h%x1f%cs%x1f%P%x1f%B%x1f", "--end-of-options", ref, "--"],
         stdout=subprocess.PIPE, encoding="utf-8", errors="replace",
     )
     if log.returncode:
@@ -47,7 +48,8 @@ def read_commits(repo, ref="HEAD"):
     renamed = {}
     for entry in log.stdout.split("\x1e")[1:]:
         commit, date, parents, message, changes = entry.split("\x1f")
-        if " " in parents:
+        merge = " " in parents
+        if merge:
             # "Merge main into PROJ-1" brings in everyone's work, so ignore the target branch.
             message = re.sub(r"^(.*?) into .*", r"\1", message)
         files = []
@@ -56,17 +58,24 @@ def read_commits(repo, ref="HEAD"):
             if status[0] == "R":
                 renamed[name] = renamed.get(new[0], new[0])
             files.append(renamed.get(name, name))
-        yield commit, date, message, files
+        yield commit, date, message, files, merge
 
 
 def match(bugs, commits):
     """Return {key: [(hash, date, files)]} for bugs named in a commit message."""
+    projects = "|".join({re.escape(key.rpartition("-")[0]) for key in bugs})
     # Not \b: branch names such as fix/AB-1_login put an underscore right after the key.
-    keys = re.compile(rf"(?<![A-Z0-9])(?:{'|'.join(map(re.escape, bugs))})(?!\d)")
+    tickets = re.compile(rf"(?<![A-Z0-9])(?:{projects})-\d+")
+    found = [(commit, date, files, merge, dict.fromkeys(tickets.findall(message.upper())))
+             for commit, date, message, files, merge in commits]
+    # A release merge names many tickets and repeats all their files. Use its files only for tickets without a commit.
+    own = {key for *_, merge, keys in found if not merge or len(keys) == 1 for key in keys}
     fixes = defaultdict(list)
-    for commit, date, message, files in commits:
-        for key in set(keys.findall(message.upper())):
-            fixes[key].append((commit, date, files))
+    for commit, date, files, merge, keys in found:
+        for key in keys:
+            if key in bugs:
+                repeated = merge and len(keys) > 1 and key in own
+                fixes[key].append((commit, date, [] if repeated else files))
     return fixes
 
 
@@ -81,16 +90,16 @@ def is_code(name):
 
 def ticket_list(keys):
     more = f" and {len(keys) - 10} more" if len(keys) > 10 else ""
-    return ", ".join(sorted(keys)[:10]) + more
+    return ", ".join(list(keys)[:10]) + more
 
 
 def report(bugs, fixes, top):
-    by_file = defaultdict(set)
+    by_file = defaultdict(dict)  # not sets: they would lose the order, newest ticket first
     for key, commits in fixes.items():
         for _, _, files in commits:
             for name in files:
                 if is_code(name):
-                    by_file[name].add(key)
+                    by_file[name][key] = True
     ranked = sorted(by_file.items(), key=lambda item: (-len(item[1]), item[0]))[:top]
 
     rate = 100 * len(fixes) // len(bugs)

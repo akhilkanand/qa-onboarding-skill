@@ -3,9 +3,9 @@
 15 resolved bugs from March to December 2026. The script matched 13 of them to commits on `origin/master` (86%). CSV-9001 and CSV-9002 name an import page and an export page, which are not in this repository.
 
 ## Files with the most bugs
-- `CSVFormat.java`: 4 (CSV-321, CSV-322, CSV-326, CSV-328)
-- `CSVParser.java`: 3 (CSV-325, CSV-327, CSV-330)
-- `ExtendedBufferedReader.java`: 3 (CSV-323, CSV-329, CSV-332)
+- `CSVFormat.java`: 4 (CSV-328, CSV-326, CSV-322, CSV-321)
+- `CSVParser.java`: 3 (CSV-330, CSV-327, CSV-325)
+- `ExtendedBufferedReader.java`: 3 (CSV-332, CSV-329, CSV-323)
 
 ## Patterns
 - **Byte positions:** three bugs with multi-byte characters or a starting offset (CSV-323, CSV-325, CSV-329).
