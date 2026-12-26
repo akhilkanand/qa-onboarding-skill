@@ -14,5 +14,11 @@
 - Every bug fix has a regression test before it is merged (testing-policy.md).
 - QA checks bugs of priority Major or higher on Windows and Linux (testing-policy.md).
 
+## Where to test
+Not applicable, it is a library. QA checks release candidates (testing-policy.md). Where to get one: not found.
+
+## Outside rules
+Neither document names one. Question for the lead: which outside rules affect our testing, and which test data may we use?
+
 ## Conflicts
 - Release candidates come out on the first Monday of the month (testing-policy.md) or every two weeks (R5).

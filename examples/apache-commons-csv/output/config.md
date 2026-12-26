@@ -5,6 +5,7 @@
 - Role and experience: automation, new to the product
 - Development repositories: `commons-csv`, `origin/master`, commit `9b5eaf2a`
 - Test repository: same
+- Test environments: not applicable, it is a library
 - Documents folder: `input/`
 - Jira: project CSV, from an export. Test cases: not found
 - Confluence: waiting for access
@@ -21,4 +22,5 @@
 - Where are manual test cases kept?
 - What should a bug report contain, and who triages, retests and closes?
 - Where can QA get a release candidate?
-- How often do release candidates come out? The two documents disagree.
+- How often do release candidates come out? The two documents disagree, and the Git tags match neither.
+- Which outside rules affect our testing, and which test data may we use?

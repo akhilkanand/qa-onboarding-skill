@@ -25,6 +25,11 @@ Neither command was run during this onboarding.
 - CI runs `mvn` on Ubuntu and macOS with Java 8, 11, 17, 21, 25 and 27, plus an experimental Java 28 job on Ubuntu (`.github/workflows/maven.yml`).
 - **Windows is not in CI**, but the testing policy asks QA to check it. A commit from 25 December 2026 (`eacaaee3`) fixed three tests that, by its own message, failed on Windows while CI stayed green.
 
+## Releases
+- **How often:** the last five releases are tagged from 2 May 2024 (1.11.0) to 30 July 2025 (1.14.1), each three or four days after its last release candidate. There is no later tag, and `pom.xml` says `1.15.0-SNAPSHOT`.
+- **What must pass:** contributors are asked to run `mvn` and to write tests (`.github/pull_request_template.md`), and CI runs `mvn` on every pull request. Whether a failure blocks a merge: not found. `.asf.yaml` protects the main branch from deletion and force pushes, and lists no required check.
+- **Who approves, and how an urgent fix is handled:** not found.
+
 ## Lightly tested areas
 Found by searching test files for each name. This is not measured coverage.
 
@@ -32,6 +37,7 @@ Found by searching test files for each name. This is not measured coverage.
 
 ## Where to look when something fails
 - `CSVException` for invalid input. Records also report their line, character and byte position.
+- Alerts: not found. It is a library, so problems appear in the programs that use it.
 - Sample files: `src/test/resources/org/apache/commons/csv/`
 
 ## Not read

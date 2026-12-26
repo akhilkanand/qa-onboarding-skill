@@ -10,7 +10,7 @@ A skill for AI coding agents that helps a new QA engineer get started on a team.
 
 | Step | It asks for | You get |
 |---|---|---|
-| 1. Setup | Product, your role, code and test repositories | A saved setup, so you can stop and continue later |
+| 1. Setup | Product, your role, code and test repositories, test environments | A saved setup, so you can stop and continue later |
 | 2. Documents | A folder with your documents | Summaries, a glossary and rules to test |
 | 3. Jira and Confluence | Access or exports, and your projects | Bug workflow, current work and resolved bugs |
 | 4. Code | Nothing | A map of features, how to run them, and existing tests |

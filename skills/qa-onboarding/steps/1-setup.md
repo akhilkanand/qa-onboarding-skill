@@ -10,6 +10,7 @@
    - What is your role: manual, automation or both? How much do you know about this kind of product?
    - Where is the development repository: a local folder, a URL, or no access yet? There may be several. Without access, step 4 waits and step 5 uses the tickets alone.
    - Where are the automated tests: in the same repository, in another one, or nowhere yet?
+   - Which test environments can you already open, and with which role? If none, who gives access? Save addresses, never passwords.
 5. For each repository:
    - Local folder: check that it is a git repository, run `git fetch`, and say how far the checkout is behind. Do not pull.
    - URL: ask where to clone it, then clone with full history.
@@ -26,6 +27,7 @@ Save `config.md`:
 - Role and experience:
 - Development repositories, one line each: <path>, `<ref>`, commit
 - Test repository: "same", "none", or <path>, `<ref>`
+- Test environments: address, role, or who gives access
 - Documents folder:
 - Jira: site, projects, where bugs are, where test cases are
 - Confluence: spaces

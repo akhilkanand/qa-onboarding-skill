@@ -13,6 +13,8 @@
 - **Unusual delimiters:** longer than one character, or an emoji (CSV-324, CSV-329).
 
 ## Bugs studied
+Found after release: not recorded, because the export has no such field. None of the commits for the 13 matched bugs is in a release tag, so users of 1.14.1 do not have these changes yet.
+
 | Ticket | Cause in the fix | Test that would have caught it |
 |---|---|---|
 | CSV-333 (`db62b570`) | A failed flush stopped the close from running | Make the output fail on flush, then check it was closed |
