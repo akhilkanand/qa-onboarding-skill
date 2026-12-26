@@ -1,0 +1,13 @@
+# Step 2: Documents
+
+1. Ask for the folder with their documents, or offer to create `qa-documents/`. Suggest what helps: requirements, user manuals, test plans, release notes, architecture diagrams, onboarding slides.
+2. If that folder is inside a git repository, warn them that the files could be committed.
+3. List the files and read each one. If you cannot open a format, say so and ask for a PDF or text version. Do not guess the content from the file name.
+4. With more than about 20 files, show the list and ask which to read first.
+
+Save `documents.md`:
+
+- For each document: file name, date or version if it has one, three to five lines on what a tester needs from it, and whether it looks out of date.
+- **Glossary**: product terms and abbreviations, each with its source.
+- **Rules to test**: concrete expected behaviour, such as limits, formats and permissions, each with its source.
+- **Conflicts**: where documents disagree.

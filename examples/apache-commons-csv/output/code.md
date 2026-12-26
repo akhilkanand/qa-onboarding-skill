@@ -1,0 +1,39 @@
+# Code
+
+Paths are under `src/main/java/org/apache/commons/csv/`. Tests are under `src/test/java/org/apache/commons/csv/`.
+
+| Feature | What users do with it | Code | Tests |
+|---|---|---|---|
+| Read CSV | Turn a file or text into records | `CSVParser.java`, `Lexer.java` | `CSVParserTest`, `LexerTest`, `CSVFileParserTest` |
+| Use records | Get values by position or column name | `CSVRecord.java` | `CSVRecordTest` |
+| Write CSV | Print values, records and database results | `CSVPrinter.java` | `CSVPrinterTest`, `CSVPrinterCloseTest` |
+| Choose a format | Delimiter, quotes, escapes, null text, row limit | `CSVFormat.java`, `QuoteMode.java` | `CSVFormatTest` |
+| Ready-made formats | Excel, MySQL, Oracle, PostgreSQL, MongoDB and others | `CSVFormat.java` | `CSVFormatPredefinedTest` |
+| Headers | Use the first row as names, handle repeated names | `CSVParser.java`, `DuplicateHeaderMode.java` | `CSVDuplicateHeaderTest` |
+| Track position | Find the line, character and byte of a record | `ExtendedBufferedReader.java` | `ExtendedBufferedReaderTest` |
+
+## How to run
+Needs a Java JDK and Maven (`README.md`). It is a library, so there is no app to start.
+
+- All tests and checks: `mvn` (`README.md`)
+- One test class: `mvn test -Dtest=CSVParserTest`. This is the usual Maven command, not one from the project's documentation.
+
+Neither command was run during this onboarding.
+
+## How testing works here
+- JUnit 5, with 45 files named `*Test.java`. Many are named after the ticket they cover, such as `issues/JiraCsv288Test.java`.
+- CI runs `mvn` on Ubuntu and macOS with Java 8, 11, 17, 21, 25 and 27 (`.github/workflows/maven.yml`).
+- **Windows is not in CI**, but the testing policy asks QA to check it. A commit from 25 December 2026 (`c6aa7438`) had to fix two tests on Windows.
+
+## Lightly tested areas
+Found by searching test files for each name. This is not measured coverage.
+
+- `setLenientEof` and `setTrailingData`: one test file each
+- The Oracle format: three uses
+
+## Where to look when something fails
+- `CSVException` for invalid input. Records also report their line, character and byte position.
+- Sample files: `src/test/resources/org/apache/commons/csv/`
+
+## Not read
+The benchmarks and most of `CSVFormat.java` (3,910 lines).
