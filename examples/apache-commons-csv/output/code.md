@@ -22,14 +22,13 @@ Neither command was run during this onboarding.
 
 ## How testing works here
 - JUnit 5, with 45 files named `*Test.java`. Many are named after the ticket they cover, such as `issues/JiraCsv288Test.java`.
-- CI runs `mvn` on Ubuntu and macOS with Java 8, 11, 17, 21, 25 and 27 (`.github/workflows/maven.yml`).
-- **Windows is not in CI**, but the testing policy asks QA to check it. A commit from 25 December 2026 (`c6aa7438`) had to fix two tests on Windows.
+- CI runs `mvn` on Ubuntu and macOS with Java 8, 11, 17, 21, 25 and 27, plus an experimental Java 28 job on Ubuntu (`.github/workflows/maven.yml`).
+- **Windows is not in CI**, but the testing policy asks QA to check it. A commit from 25 December 2026 (`eacaaee3`) fixed three tests that, by its own message, failed on Windows while CI stayed green.
 
 ## Lightly tested areas
 Found by searching test files for each name. This is not measured coverage.
 
 - `setLenientEof` and `setTrailingData`: one test file each
-- The Oracle format: three uses
 
 ## Where to look when something fails
 - `CSVException` for invalid input. Records also report their line, character and byte position.

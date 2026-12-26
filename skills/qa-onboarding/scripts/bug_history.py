@@ -2,8 +2,10 @@
 """Match resolved bugs to the commits that mention them. Only reads the repository."""
 import argparse
 import csv
+import io
 import re
 import subprocess
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -11,31 +13,50 @@ from pathlib import Path
 NOISE = re.compile(r"(^|/)(change(s|log)|history|release[-_]?notes)\b[^/]*$|[.-]lock(\.\w+)?$", re.I)
 TEST = re.compile(r"(^|/)(tests?|specs?|__tests__|e2e|cypress)/|[._-](test|spec|cy)\.|(^|/)test_|Tests?\.\w+$|_test\.\w+$")
 
+KEY_COLUMNS = {"issue key", "work item key", "key"}
+DETAILS = "## Commits that mention each bug"
+
 
 def read_bugs(path):
-    """Return {key: summary} from a CSV with an 'Issue key' column, or from one key per line."""
-    with open(path, encoding="utf-8-sig", newline="") as file:
-        if Path(path).suffix.lower() != ".csv":
-            return {line.strip().upper(): "" for line in file if line.strip()}
-        rows = csv.DictReader(file)
-        if "Issue key" not in (rows.fieldnames or []):
-            raise SystemExit(f"{path} has no 'Issue key' column. Found: {rows.fieldnames}")
-        return {row["Issue key"].strip().upper(): row.get("Summary") or "" for row in rows if row["Issue key"]}
+    """Return {key: summary} from a CSV with a ticket key column, or from any text that contains keys."""
+    raw = Path(path).read_bytes()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252", errors="replace")  # a CSV saved again by Excel
+    if Path(path).suffix.lower() != ".csv":
+        return dict.fromkeys(re.findall(r"\b[A-Z][A-Z0-9_]*-\d+\b", text.upper()), "")
+    header = text.split("\n", 1)[0]
+    rows = csv.DictReader(io.StringIO(text, newline=""), delimiter=max(",;\t", key=header.count))
+    names = rows.fieldnames or []
+    column = next((name for name in names if name.strip().lower() in KEY_COLUMNS), None)
+    if column is None:
+        raise SystemExit(f"{path} has no 'Issue key' column. Rename the ticket key column in a copy. Found: {names}")
+    return {row[column].strip().upper(): row.get("Summary") or "" for row in rows if (row[column] or "").strip()}
 
 
-def read_commits(repo):
-    """Yield (hash, date, message, files) for each commit, newest first."""
+def read_commits(repo, ref="HEAD"):
+    """Yield (hash, date, message, files) for each commit, newest first. Files have their newest name."""
     log = subprocess.run(
-        ["git", "-C", repo, "-c", "core.quotepath=off", "log", "--name-only",
-         "--diff-merges=first-parent", "--format=%x1e%h%x1f%cs%x1f%P%x1f%B%x1f"],
-        check=True, capture_output=True, encoding="utf-8", errors="replace",
-    ).stdout
-    for entry in log.split("\x1e")[1:]:
-        commit, date, parents, message, files = entry.split("\x1f")
+        ["git", "-C", repo, "-c", "core.quotepath=off", "log", "--name-status", "-M",
+         "--diff-merges=first-parent", "--format=%x1e%h%x1f%cs%x1f%P%x1f%B%x1f", ref, "--"],
+        stdout=subprocess.PIPE, encoding="utf-8", errors="replace",
+    )
+    if log.returncode:
+        raise SystemExit("git log failed. See git's message above.")
+    renamed = {}
+    for entry in log.stdout.split("\x1e")[1:]:
+        commit, date, parents, message, changes = entry.split("\x1f")
         if " " in parents:
             # "Merge main into PROJ-1" brings in everyone's work, so ignore the target branch.
-            message = message.split(" into ")[0]
-        yield commit, date, message, [name for name in files.splitlines() if name]
+            message = re.sub(r"^(.*?) into .*", r"\1", message)
+        files = []
+        for line in filter(None, changes.splitlines()):
+            status, name, *new = line.split("\t")
+            if status[0] == "R":
+                renamed[name] = renamed.get(new[0], new[0])
+            files.append(renamed.get(name, name))
+        yield commit, date, message, files
 
 
 def match(bugs, commits):
@@ -50,7 +71,17 @@ def match(bugs, commits):
 
 
 def cell(text):
-    return text.replace("|", "\\|").replace("\n", " ")
+    # Also show HTML comments and image links as text, so nothing in a ticket is hidden or loaded.
+    return text.replace("|", "\\|").replace("\n", " ").replace("<", "&lt;").replace("![", "!\\[")
+
+
+def is_code(name):
+    return not TEST.search(name) and not NOISE.search(name)
+
+
+def ticket_list(keys):
+    more = f" and {len(keys) - 10} more" if len(keys) > 10 else ""
+    return ", ".join(sorted(keys)[:10]) + more
 
 
 def report(bugs, fixes, top):
@@ -58,33 +89,43 @@ def report(bugs, fixes, top):
     for key, commits in fixes.items():
         for _, _, files in commits:
             for name in files:
-                if not TEST.search(name) and not NOISE.search(name):
+                if is_code(name):
                     by_file[name].add(key)
     ranked = sorted(by_file.items(), key=lambda item: (-len(item[1]), item[0]))[:top]
 
     rate = 100 * len(fixes) // len(bugs)
     lines = [f"Matched {len(fixes)} of {len(bugs)} bugs to commits ({rate}%).", ""]
     lines += ["## Files with the most bugs", "", "| Bugs | File | Tickets |", "|---|---|---|"]
-    lines += [f"| {len(keys)} | {cell(name)} | {', '.join(sorted(keys))} |" for name, keys in ranked]
-    lines += ["", "## Fixes", "", "| Ticket | Summary | Commits | Last commit | Changed a test |", "|---|---|---|---|---|"]
+    lines += [f"| {len(keys)} | {cell(name)} | {ticket_list(keys)} |" for name, keys in ranked]
+    lines += ["", DETAILS, "", "| Ticket | Summary | Commits | Last commit | Changed a test |", "|---|---|---|---|---|"]
     for key in bugs:
         if key in fixes:
             commits = fixes[key]
-            tested = any(TEST.search(name) for _, _, files in commits for name in files)
+            names = [name for _, _, files in commits for name in files]
+            tested = "no" if not any(map(TEST.search, names)) else "yes" if any(map(is_code, names)) else "test only"
             hashes = ", ".join(commit for commit, _, _ in commits)
-            lines.append(f"| {key} | {cell(bugs[key])} | {hashes} | {commits[0][1]} | {'yes' if tested else 'no'} |")
+            lines.append(f"| {key} | {cell(bugs[key])} | {hashes} | {commits[0][1]} | {tested} |")
     missing = [key for key in bugs if key not in fixes]
     lines += ["", "## Not found in any commit", "", ", ".join(missing) or "None"]
     return "\n".join(lines)
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")  # Windows would use an encoding that cannot print every summary
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", required=True, help="path to the development repository")
     parser.add_argument("--bugs", required=True, help="CSV with an 'Issue key' column, or a text file of keys")
+    parser.add_argument("--ref", default="HEAD", help="branch to read, such as origin/main")
+    parser.add_argument("--out", help="save the full report here and print only the start of it")
     parser.add_argument("--top", type=int, default=15, help="how many files to list")
     args = parser.parse_args()
     bugs = read_bugs(args.bugs)
     if not bugs:
         raise SystemExit(f"{args.bugs} contains no ticket keys")
-    print(report(bugs, match(bugs, read_commits(args.repo)), args.top))
+    commits = list(read_commits(args.repo, args.ref))
+    text = f"Read {args.ref}, last commit {commits[0][0]} from {commits[0][1]}.\n"
+    text += report(bugs, match(bugs, commits), args.top)
+    if args.out:
+        Path(args.out).write_text(text + "\n", encoding="utf-8")
+        text = text.split(DETAILS)[0] + f"Full report: {args.out}"
+    print(text)

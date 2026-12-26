@@ -34,19 +34,13 @@ Claude Code:
 mkdir -p ~/.claude/skills && cp -R skills/qa-onboarding ~/.claude/skills/
 ```
 
-Cursor:
-
-```bash
-mkdir -p ~/.cursor/skills && cp -R skills/qa-onboarding ~/.cursor/skills/
-```
-
-Codex:
+Cursor and Codex:
 
 ```bash
 mkdir -p ~/.agents/skills && cp -R skills/qa-onboarding ~/.agents/skills/
 ```
 
-You also need Git, and Python 3.9 or later for step 5.
+You also need Git 2.31 or later, and Python 3.9 or later for step 5.
 
 ## Use
 
@@ -54,20 +48,22 @@ Start your tool in an empty folder, not inside the product's repository, and wri
 
 > I'm a new QA on this team. Help me get started.
 
+If the skill does not start, name it: "Use the qa-onboarding skill." In Codex, write `$qa-onboarding`. To continue later, open your tool in the same folder.
+
 To give it Jira and Confluence access, follow [Atlassian's setup guide](https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/). Without access, export your bugs from Jira as CSV and it uses those.
 
 ## Before you use it at work
 
-- **Ask whether you may.** Your company's code, documents and tickets go to the AI provider behind your tool. The skill asks about this first and stops if the answer is no.
-- **It is told to only read** Jira, Confluence and your code. These are instructions to an AI, not a technical lock, so also give it read-only access where you can.
+- **Ask whether you may, with the account you use.** Your company's code, documents and tickets go to the AI provider behind your tool, and a personal account can have different rules on training and storage. The skill asks about this first and stops if the answer is no.
+- **It is told to only read** Jira, Confluence and your code. These are instructions to an AI, not a technical lock. To enforce it, an Atlassian admin can [turn off Write for the MCP server](https://support.atlassian.com/security-and-access-policies/docs/configure-atlassian-mcp-server-permissions/), which affects the whole organisation. Otherwise, refuse any create, edit or comment action your tool asks you to approve.
 - **It never asks for passwords or tokens.** You sign in to Atlassian in your browser.
-- **The memory stays on your computer.** `qa-memory/` tells Git to ignore it.
+- **The memory is saved as files on your computer.** Git ignores `qa-memory/`, but cloud sync does not, so do not start in a synced folder such as iCloud Drive or OneDrive. Your AI provider sees the memory again when a session reads it. Delete it, with any documents and clones, when you leave the team.
 
 ## Limits
 
 - Bug history depends on ticket numbers such as `PROJ-123` in commit messages or merged branch names. The skill reports how many it could match.
 - "No test found" means no matching test file was found. It is not measured coverage.
-- The example used exported tickets. A live Jira and Confluence connection has not been tested yet.
+- The example used exported tickets. A live Jira and Confluence connection, and a full run in Cursor or Codex, have not been tested yet.
 
 ## Tests
 
