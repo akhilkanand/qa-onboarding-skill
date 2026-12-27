@@ -30,7 +30,7 @@ Whether staging can charge real money or email real customers is not known. So n
 - **Staging:** https://staging.shop.test. The build number is in the page footer (qa-welcome.md).
 - **Login:** you cannot log in yet. The QA lead gives access.
 - **Browsers:** the latest Chrome, Safari and Firefox, on computers and phones (qa-welcome.md).
-- **Not found:** whether staging reaches real payments or customers, how it differs from production, test vouchers, and where production problems show up.
+- **Not found:** whether staging reaches real payments or customers, how it differs from production, test vouchers, commands to run the app, and where production problems show up.
 
 ## Questions for the team
 Ask the first two today. They block most checkout tests.
@@ -40,8 +40,9 @@ Ask the first two today. They block most checkout tests.
 - **Product owner:** are the harms marked "guess" right?
 - **Developers:** which build has the fix for DEMO-428, and does a removed voucher count as used (C3)?
 - **QA lead:** which outside rules affect our testing, and which test data may we use?
-- **QA lead:** where are the test cases, who closes a bug after a retest, and who approves a release?
-- **Development lead:** can I get read access to the code, and where do production problems show up?
+- **QA lead:** where are manual and automated tests, who triages and closes bugs, and how does staging differ from production?
+- **Development lead:** may I read the code, and which commands run the app?
+- **Development lead:** which stages and checks must a release pass, who approves it, and how are bad releases, urgent fixes and production problems handled?
 
 ## First week
 - **Day 1:** ask the questions above. Open staging and find the build number.

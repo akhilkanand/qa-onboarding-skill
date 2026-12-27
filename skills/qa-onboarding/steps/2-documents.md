@@ -11,6 +11,6 @@ Save `documents.md`:
 - **Glossary**: product terms and abbreviations.
 - **Rules to test**: concrete expected behaviour, such as limits, formats and permissions.
 - **Where to test**: each environment's address, difference from production, whether tests reach real customers, payments or messages, how to see its version, test accounts by role, test data, and supported browsers or systems.
-- **Releases and harm**: stages, what must pass, which role approves, urgent fixes, how production problems are noticed, and features called critical.
+- **Releases and harm**: stages, how often, what must pass, approving role, urgent fixes, how production problems show up, and features called critical.
 - **Outside rules**: laws, contracts or standards that a document names, as its claim, with the checks or evidence it asks for. Never decide that one applies or is met. Unless answered, add an open question: "Which outside rules affect our testing, and which test data may we use?"
 - **Conflicts**: where documents disagree.

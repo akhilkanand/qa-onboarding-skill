@@ -25,7 +25,7 @@ The `steps/` and `scripts/` folders are next to this file.
 3. **Save as you go.** Add each document, page, feature or bug to the step's file before you open the next. Keep a "Not read yet" list at its end, and continue from it after an interruption.
 4. Mark a step `[~]` in `config.md` when you start it and `[x]` when it is done. Then say briefly what you learned, and ask whether to go on.
 5. A step can be skipped or wait for access. Record why and who to ask, and carry on.
-6. After redoing a step, mark the steps built on it `[~]` and offer to redo them: 3 and 4 feed 5, and 1 to 5 feed 6. To refresh, fetch and redo 3 to 6. The user may have corrected the old files: update counts, dates and current work, but keep any other line that a new source contradicts, and ask about all of them once, at the end of the step.
+6. After a step, mark finished steps built on it `[~]` and offer to redo them: 3 and 4 feed 5, and 1 to 5 feed 6. To refresh, fetch and redo 3 to 6. The user may have corrected the old files: update counts, dates and current work, but keep any other line that a new source contradicts, and ask about all of them once, at the end of the step.
 
 If the user only has a question and the memory exists, check the tool as in 1, then answer from it. Open its files by path, because search tools may skip a folder that Git ignores. Say when it was saved. For open bugs and current work, check Jira again or say it may be out of date.
 

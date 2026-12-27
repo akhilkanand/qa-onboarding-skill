@@ -16,10 +16,10 @@ A skill for AI coding agents that helps a new QA engineer get started on a team.
 | 2. Documents | A folder with your documents | Summaries, a glossary and rules to test |
 | 3. Jira and Confluence | Access or exports, and your projects | Bug workflow, current work and resolved bugs |
 | 4. Code | Nothing | A map of features, how to run them, and existing tests |
-| 5. Bug history | Nothing | Resolved bugs matched to commits, and the files that break most |
-| 6. Starter pack | Nothing | What to test first, questions for the team, and a first-week plan |
+| 5. Bug history | Without Jira: what went wrong in a few bugs | Resolved bugs matched to commits, and the files that break most |
+| 6. Starter pack | Without Jira: the details of one ticket | What to test first, questions for the team, and a first-week plan |
 
-Everything is saved as Markdown in a `qa-memory/` folder that you can read and correct. Later sessions can use it to answer questions.
+Everything is saved in a `qa-memory/` folder that you can read and correct. Later sessions can use it to answer questions.
 
 ## Install
 

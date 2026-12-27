@@ -1,16 +1,16 @@
-Issue key,Summary,Priority,Component,Resolved
-CSV-334,Original error is lost when the printer fails during construction,Minor,Printer,2026-12-08
-CSV-333,Output stays open when the final flush fails,Major,Printer,2026-12-06
-CSV-332,Empty input reports line 1 instead of 0,Minor,Parser,2026-12-08
-CSV-330,Consistency check is wrong when header names repeat,Major,Record,2026-12-08
-CSV-329,Byte position is wrong when the delimiter is an emoji,Major,Parser,2026-06-19
-CSV-328,Null text still has quotes after quoting is turned off,Minor,Format,2026-06-19
-CSV-327,Row limit counts skipped rows,Major,Parser,2026-06-09
-CSV-326,Text from a Reader is not escaped when it contains quotes,Major,Printer,2026-06-11
-CSV-325,Byte position is wrong after starting from an offset,Major,Parser,2026-05-22
-CSV-324,Half a delimiter at the end of the file is accepted as a full one,Major,Lexer,2026-05-21
-CSV-323,Byte position drifts with multi-byte characters,Major,Parser,2026-05-20
-CSV-322,Changing the quote character does not update the null text,Minor,Format,2026-05-20
-CSV-321,Two formats with different row limits compare as equal,Minor,Format,2026-05-20
-CSV-9001,Import page freezes on very large files,Major,Import page,2026-04-14
-CSV-9002,Wrong tooltip on the export button,Trivial,Export page,2026-03-02
+Issue key,Summary,Priority,Component,Resolved,Note
+CSV-334,Original error is lost when the printer fails during construction,Minor,Printer,2026-12-08,made up
+CSV-333,Output stays open when the final flush fails,Major,Printer,2026-12-06,made up
+CSV-332,Empty input reports line 1 instead of 0,Minor,Parser,2026-12-08,made up
+CSV-330,Consistency check is wrong when header names repeat,Major,Record,2026-12-08,made up
+CSV-329,Byte position is wrong when the delimiter is an emoji,Major,Parser,2026-06-19,made up
+CSV-328,Null text still has quotes after quoting is turned off,Minor,Format,2026-06-19,made up
+CSV-327,Row limit counts skipped rows,Major,Parser,2026-06-09,made up
+CSV-326,Text from a Reader is not escaped when it contains quotes,Major,Printer,2026-06-11,made up
+CSV-325,Byte position is wrong after starting from an offset,Major,Parser,2026-05-22,made up
+CSV-324,Half a delimiter at the end of the file is accepted as a full one,Major,Lexer,2026-05-21,made up
+CSV-323,Byte position drifts with multi-byte characters,Major,Parser,2026-05-20,made up
+CSV-322,Changing the quote character does not update the null text,Minor,Format,2026-05-20,made up
+CSV-321,Two formats with different row limits compare as equal,Minor,Format,2026-05-20,made up
+CSV-9001,Import page freezes on very large files,Major,Import page,2026-04-14,made up
+CSV-9002,Wrong tooltip on the export button,Trivial,Export page,2026-03-02,made up
