@@ -13,13 +13,34 @@ A skill for AI coding agents that helps a new QA engineer get started on a team.
 | Step | It asks for | You get |
 |---|---|---|
 | 1. Setup | Product, your role, code and test repositories, test environments | A saved setup, so you can stop and continue later |
-| 2. Documents | A folder with your documents | Summaries, a glossary and rules to test |
+| 2. Documents | A folder with your documents | Summaries, a glossary, rules to test, where to test, and how releases work |
 | 3. Jira and Confluence | Access or exports, and your projects | Bug workflow, current work and resolved bugs |
 | 4. Code | Nothing | A map of features, how to run them, and existing tests |
 | 5. Bug history | Without Jira: what went wrong in a few bugs | Resolved bugs matched to commits, and the files that break most |
-| 6. Starter pack | Without Jira: the details of one ticket | What to test first, questions for the team, and a first-week plan |
+| 6. Starter pack | Without Jira: the details of one ticket | What to test first, ranked by harm to users, questions for the team, and a first-week plan |
 
-Everything is saved in a `qa-memory/` folder that you can read and correct. Later sessions can use it to answer questions.
+You can skip a step or let it wait. Without code access, start with documents and Jira exports, and add the code later.
+
+## What it saves
+
+Everything goes into a `qa-memory/` folder that you can read and correct. Later sessions can use it to answer questions.
+
+| File | Contents |
+|---|---|
+| `config.md` | Your answers, the status of each step, and open questions |
+| `documents.md`, `jira-confluence.md`, `code.md` | What it learned from each source |
+| `bug-history.md`, `bug-commits.md` | Patterns in past bugs, and the commits for each ticket |
+| `starter-pack.md` | The result, about two pages. Read this first |
+
+Lists of tickets are saved there too, as CSV or text files.
+
+## What you can rely on
+
+The skill tells the AI to follow these rules:
+
+- **Every fact has a source.** A guess is marked as a guess, and missing information is written as "not found".
+- **Suggested tests stop before real customers, payments or messages**, unless a source says the environment cannot reach them.
+- **It never decides that a law or standard applies or is met.** It turns that into a question for the team.
 
 ## Install
 
@@ -44,13 +65,17 @@ mkdir -p ~/.agents/skills && cp -R skills/qa-onboarding ~/.agents/skills/
 
 You also need Git 2.31 or later, and Python 3.9 or later for step 5.
 
+**On Windows**, run these commands in Git Bash. Step 5 also needs it if you have no bug list.
+
+**To update**, run `git pull` in the cloned folder and copy the skill again.
+
 ## Use
 
 Start your tool in an empty folder, not inside the product's repository, and write:
 
 > I'm a new QA on this team. Help me get started.
 
-If the skill does not start, name it: "Use the qa-onboarding skill." In Codex, write `$qa-onboarding`. To continue later, open your tool in the same folder.
+If the skill does not start, name it: "Use the qa-onboarding skill." In Codex, write `$qa-onboarding`. To continue later, open your tool in the same folder. To bring the notes up to date, write "Refresh my QA onboarding".
 
 To give it Jira and Confluence access, follow [Atlassian's setup guide](https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/). Without access, start anyway: it tells you which columns to export from Jira.
 
@@ -74,3 +99,19 @@ The script that matches bugs to commits has its own tests:
 ```bash
 python3 -m unittest discover tests
 ```
+
+They run on Linux and Windows for every push.
+
+## Layout
+
+```text
+skills/qa-onboarding/SKILL.md   order of the steps, and the rules
+skills/qa-onboarding/steps/     instructions for each step
+skills/qa-onboarding/scripts/   matches bugs to commits
+examples/                       two examples, with input and output
+tests/                          tests for the script
+```
+
+## Licence
+
+[MIT](LICENSE)
